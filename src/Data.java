@@ -1,6 +1,6 @@
 import java.time.Year;
 
-// Lista 003 - Exercício 3: Classe Data
+
 public class Data {
 
     private int mes;
@@ -8,7 +8,7 @@ public class Data {
     private int ano;
 
     public Data(int mes, int dia, int ano) {
-        this.ano = ano; // ano precisa ser definido antes da validação de dia
+        this.ano = ano; 
         setMes(mes);
         setDia(dia);
     }
@@ -37,11 +37,9 @@ public class Data {
     public int getAno() { return ano; }
     public void setAno(int ano) {
         this.ano = ano;
-        // Revalida o dia após mudança de ano (pode afetar fevereiro em bissexto)
         setDia(this.dia);
     }
 
-    // Retorna a quantidade de dias do mês considerando o ano (bissexto)
     private int diasNoMes(int mes, int ano) {
         return switch (mes) {
             case 1, 3, 5, 7, 8, 10, 12 -> 31;

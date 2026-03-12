@@ -2,13 +2,13 @@ public class Fatura {
     private String numero;
     private String descricao;
     private Integer quantidade;
-    private Double precoitem;
+    private Double precoPorItem;
 
-    public Fatura(String numero, String descricao, Integer quantidade, Double precoitem) {
+    public Fatura(String numero, String descricao, Integer quantidade, Double precoPorItem) {
         this.numero = numero;
         this.descricao = descricao;
         setQuantidade(quantidade);
-        setPrecoitem(precoitem);
+        setPrecoPorItem(precoPorItem);
     }
 
     // --- Lista 2: Getters e Setters ---
@@ -34,7 +34,6 @@ public class Fatura {
     }
 
     public void setQuantidade(Integer quantidade) {
-        // Validação: quantidade não pode ser negativa
         if (quantidade < 0) {
             System.out.println("Quantidade inválida (" + quantidade + "). Definida como 0.");
             this.quantidade = 0;
@@ -43,31 +42,30 @@ public class Fatura {
         }
     }
 
-    public Double getPrecoitem() {
-        return precoitem;
+    public Double getPrecoPorItem() {
+        return precoPorItem;
     }
 
-    public void setPrecoitem(Double precoitem) {
-        // Validação: preço não pode ser negativo
-        if (precoitem < 0) {
-            System.out.println("Preço inválido (" + precoitem + "). Definido como 0.0.");
-            this.precoitem = 0.0;
+    public void setPrecoPorItem(Double precoPorItem) {
+        if (precoPorItem < 0) {
+            System.out.println("Preço inválido (" + precoPorItem + "). Definido como 0.0.");
+            this.precoPorItem = 0.0;
         } else {
-            this.precoitem = precoitem;
+            this.precoPorItem = precoPorItem;
         }
     }
 
-    // --- Lista 3: Método getValorFatura ---
+    // --- Lista 3: Método getTotalFatura ---
 
-    public double getValorFatura() {
-        return quantidade * precoitem;
+    public double getTotalFatura() {
+        return quantidade * precoPorItem;
     }
 
     @Override
     public String toString() {
         return String.format(
             "Fatura [Número: %s | Descrição: %s | Quantidade: %d | Preço unitário: R$ %.2f | Total: R$ %.2f]",
-            numero, descricao, quantidade, precoitem, getValorFatura()
+            numero, descricao, quantidade, precoPorItem, getTotalFatura()
         );
     }
 }
